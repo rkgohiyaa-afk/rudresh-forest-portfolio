@@ -1,0 +1,761 @@
+/* =====================================================================
+   Forest Storytelling World — Core Layout, Parallax Layers & Cat Stage
+   ===================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto; /* Virtual ScrollEngine handles silky damping */
+  background: var(--leaf-shadow);
+  color: var(--ink-brown);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--mist-teal);
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Scrollable invisible spacer driving horizontal journey progress [0..1] */
+.scroll-spacer {
+  position: relative;
+  width: 100%;
+  height: 640vh;
+  min-height: 4600px;
+  pointer-events: none;
+}
+
+/* Fixed full-viewport storytelling stage */
+.stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--mist-sky) 0%, var(--mist-light) 34%, var(--mist-teal) 66%, var(--path-mid) 100%);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Layer 0: Seamless misty forest backdrop (0.28x parallax) --- */
+.forest-backdrop {
+  position: absolute;
+  inset: 0;
+  background-image: url("../../assets/backgrounds/forest-backdrop.webp");
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: auto 100%;
+  z-index: 1;
+  will-change: background-position;
+}
+
+/* Soft luminous morning mist veil & sunbeams (non-blocking) */
+.sunbeams-layer {
+  position: absolute;
+  inset: -10% -20%;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(114deg, transparent 8%, rgba(255, 245, 198, 0.16) 15%, transparent 24%),
+    linear-gradient(116deg, transparent 34%, rgba(255, 244, 192, 0.18) 41%, transparent 51%),
+    linear-gradient(112deg, transparent 62%, rgba(255, 247, 210, 0.15) 69%, transparent 79%);
+  mix-blend-mode: screen;
+  will-change: transform;
+  animation: raysBreath 9s ease-in-out infinite alternate;
+}
+
+@keyframes raysBreath {
+  from { opacity: 0.72; }
+  to { opacity: 1; }
+}
+
+/* --- Layer 1: Seamless sun-dappled dirt path (1.0x world-synced) --- */
+.forest-path {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 23.1vh;
+  background-image: url("../../assets/backgrounds/forest-path.webp");
+  background-repeat: repeat-x;
+  background-position: 0 bottom;
+  background-size: auto 100%;
+  z-index: 6;
+  will-change: background-position;
+  pointer-events: none;
+}
+
+/* --- Layer 2: World track (1.0x) holding signpost trees & destination bowl --- */
+.world-track {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.world-tree {
+  position: absolute;
+  bottom: 18.2vh;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tree-graphic {
+  position: relative;
+  display: block;
+}
+
+.tree-graphic.variant-a {
+  height: min(76vh, 690px);
+  aspect-ratio: 763 / 714;
+}
+
+.tree-graphic.variant-b {
+  height: min(82vh, 720px);
+  aspect-ratio: 980 / 662;
+}
+
+.tree-graphic > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(40, 28, 12, 0.24));
+}
+
+/* Subtle golden highlight behind signpost tree when the cat approaches */
+.signpost-glow {
+  position: absolute;
+  left: 22%;
+  top: 42%;
+  width: 56%;
+  height: 40%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 232, 148, 0.42) 0%, rgba(255, 224, 120, 0) 70%);
+  opacity: 0;
+  transition: opacity 0.55s var(--ease-storybook);
+  pointer-events: none;
+}
+
+.world-signpost.is-active .signpost-glow {
+  opacity: 1;
+}
+
+/* --- Hand-carved readable wooden plank buttons overlaid on exact tree boards --- */
+.plank-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  padding: 2px 6px;
+  text-align: center;
+  color: #3d1f0d;
+  text-shadow: 0 1px 0 rgba(255, 226, 178, 0.72);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+  line-height: 1.08;
+  transition: transform 0.28s var(--ease-bounce-soft), filter 0.28s ease;
+  border-radius: 6px;
+}
+
+.plank-label.is-static {
+  pointer-events: none;
+  cursor: default;
+}
+
+.plank-label.is-clickable:hover,
+.plank-label.is-clickable:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
+  filter: drop-shadow(0 0 10px rgba(255, 236, 158, 0.92));
+  outline: none;
+}
+
+.plank-label.is-clickable:focus-visible {
+  box-shadow: 0 0 0 3px rgba(255, 240, 175, 0.95);
+}
+
+/* Exact measured plank centers for signpost-tree-a.webp (763x714) */
+.plank-a-top {
+  left: 41.5%;
+  top: 57.6%;
+  width: 22.8%;
+  height: 12.2%;
+}
+
+.plank-a-bottom {
+  left: 41.2%;
+  top: 73.1%;
+  width: 19.6%;
+  height: 9.6%;
+  transform: translate(-50%, -50%) rotate(-1.6deg);
+}
+
+.plank-a-bottom.is-clickable:hover,
+.plank-a-bottom.is-clickable:focus-visible {
+  transform: translate(-50%, -50%) rotate(-1.6deg) scale(1.06);
+}
+
+.plank-a-hang {
+  left: 66.7%;
+  top: 66.0%;
+  width: 16.4%;
+  height: 8.6%;
+  transform: translate(-50%, -50%) rotate(2.1deg);
+  transform-origin: center -60%;
+}
+
+.plank-a-hang.is-clickable:hover,
+.plank-a-hang.is-clickable:focus-visible {
+  transform: translate(-50%, -50%) rotate(2.1deg) scale(1.06);
+}
+
+/* Exact measured plank centers for signpost-tree-b.webp (980x662) */
+.plank-b-main {
+  left: 45.3%;
+  top: 59.5%;
+  width: 22.2%;
+  height: 17.4%;
+  transform: translate(-50%, -50%) rotate(-3.4deg);
+}
+
+.plank-b-main.is-clickable:hover,
+.plank-b-main.is-clickable:focus-visible {
+  transform: translate(-50%, -50%) rotate(-3.4deg) scale(1.06);
+}
+
+.plank-b-hang {
+  left: 70.9%;
+  top: 50.8%;
+  width: 13.0%;
+  height: 11.4%;
+  transform-origin: center -75%;
+}
+
+/* Gentle hanging sign breeze sway when signpost is reached */
+.world-signpost.is-active .plank-a-hang {
+  animation: signSwayA 3.6s ease-in-out infinite;
+}
+
+.world-signpost.is-active .plank-b-hang {
+  animation: signSwayB 3.9s ease-in-out infinite;
+}
+
+@keyframes signSwayA {
+  0%, 100% { transform: translate(-50%, -50%) rotate(2.1deg); }
+  50% { transform: translate(-50%, -50%) rotate(-1.4deg); }
+}
+
+@keyframes signSwayB {
+  0%, 100% { transform: translate(-50%, -50%) rotate(1.8deg); }
+  50% { transform: translate(-50%, -50%) rotate(-2.2deg); }
+}
+
+.plank-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(9.5px, 0.78vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #3a1b08;
+  text-shadow: 0 1px 0 rgba(255, 232, 186, 0.92);
+  opacity: 1;
+  margin-bottom: 1px;
+}
+
+.plank-title {
+  font-family: var(--font-display);
+  font-size: clamp(13px, 1.44vw, 22.5px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #210d03;
+  text-shadow: 0 1.5px 0 rgba(255, 234, 190, 0.92), 0 0 1px rgba(33, 13, 3, 0.35);
+  white-space: nowrap;
+}
+
+.plank-title-welcome {
+  font-size: clamp(16px, 1.85vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+
+.plank-title-end {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34em;
+  font-size: clamp(15px, 1.65vw, 25px);
+  font-weight: 800;
+}
+
+.plank-paw-icon {
+  width: 0.88em;
+  height: 0.88em;
+  color: #210d03;
+  filter: drop-shadow(0 1px 0 rgba(255, 234, 190, 0.9));
+  flex-shrink: 0;
+  transform: rotate(8deg);
+}
+
+.plank-arrow {
+  font-family: var(--font-body);
+  font-size: clamp(20px, 2.15vw, 32px);
+  font-weight: 900;
+  line-height: 1;
+  color: #210d03;
+  text-shadow: 0 1.5px 0 rgba(255, 234, 190, 0.95);
+  display: inline-block;
+}
+
+.plank-arrow-btn:hover .plank-arrow {
+  transform: translateX(3px);
+}
+
+.plank-arrow {
+  transition: transform 0.2s ease;
+}
+
+.plank-sub {
+  font-family: var(--font-body);
+  font-size: clamp(11px, 1.0vw, 15.5px);
+  font-weight: 900;
+  color: #261005;
+  text-shadow: 0 1px 0 rgba(255, 232, 186, 0.9);
+}
+
+.plank-hang-text {
+  font-family: var(--font-body);
+  font-size: clamp(11.5px, 1.02vw, 15.5px);
+  font-weight: 900;
+  color: #261005;
+  text-shadow: 0 1px 0 rgba(255, 232, 186, 0.9);
+}
+
+/* --- Destination Clearing & Waiting Cat Food Bowl --- */
+.world-destination {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 340px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.destination-sunbeam {
+  position: absolute;
+  left: 50%;
+  bottom: 8vh;
+  width: 460px;
+  height: 82vh;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at 50% 85%, rgba(255, 240, 174, 0.5) 0%, rgba(255, 232, 152, 0.14) 48%, transparent 76%);
+  opacity: 0.75;
+  pointer-events: none;
+  animation: sunPool 4.8s ease-in-out infinite alternate;
+}
+
+@keyframes sunPool {
+  from { opacity: 0.55; transform: translateX(-50%) scaleX(0.95); }
+  to { opacity: 0.9; transform: translateX(-50%) scaleX(1.06); }
+}
+
+.destination-tree-wrap {
+  position: absolute;
+  bottom: 18.4vh;
+  left: 64%;
+  transform: translateX(-50%);
+  height: min(80vh, 700px);
+  aspect-ratio: 980 / 662;
+  pointer-events: none;
+}
+
+.dest-tree-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(40, 28, 12, 0.24));
+}
+
+.food-bowl-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 11.4vh;
+  transform: translateX(-50%);
+  width: clamp(134px, 12.2vw, 174px);
+  z-index: 20;
+  pointer-events: none;
+}
+
+.food-bowl-wrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 14px rgba(44, 24, 10, 0.32));
+}
+
+/* Front ceramic lip overlay synced over the cat's muzzle so the mouth dips INSIDE the bowl */
+.food-bowl-front-overlay {
+  position: fixed;
+  pointer-events: none;
+  z-index: 23;
+  opacity: 0;
+  will-change: transform, left, top, width, height;
+}
+
+.food-bowl-front-overlay.is-visible {
+  opacity: 1;
+}
+
+.bowl-aura {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 150%;
+  height: 150%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 232, 138, 0.58) 0%, rgba(255, 224, 118, 0) 68%);
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: auraPulse 2.8s ease-in-out infinite;
+}
+
+.world-destination.is-active .bowl-aura {
+  opacity: 1;
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.92); }
+  50% { transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* --- Layer 3: Fluffy White Cat Character Stage --- */
+.cat-wrapper {
+  position: absolute;
+  left: 36%;
+  bottom: 10.6vh;
+  width: clamp(204px, 20.5vw, 276px);
+  aspect-ratio: 560 / 480;
+  transform: translateX(-50%);
+  z-index: 22;
+  cursor: pointer;
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  outline: none;
+}
+
+.cat-wrapper:focus-visible .cat-actor {
+  filter: drop-shadow(0 0 14px rgba(255, 238, 165, 0.95));
+}
+
+.cat-shadow {
+  position: absolute;
+  display: block;
+  left: 50%;
+  bottom: 3.5%;
+  width: 62%;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(64, 34, 14, 0.42) 0%, rgba(64, 34, 14, 0) 72%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.cat-actor {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 94%;
+  will-change: transform;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 6px 12px rgba(48, 28, 12, 0.16));
+  transition: filter 0.35s ease;
+}
+
+.cat-actor.is-purring {
+  filter: drop-shadow(0 0 18px rgba(255, 210, 178, 0.72));
+}
+
+/* Soft warm crunch-glow & subtle silhouette emphasis while muzzle is in the bowl */
+.cat-actor.is-eating {
+  filter: drop-shadow(0 4px 14px rgba(245, 205, 112, 0.45));
+}
+
+.cat-sprites {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cat-sprite {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  z-index: 0;
+  /* Atomic pose swap: prevents two-cat ghost silhouettes or opacity flicker */
+  transition: none;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  pointer-events: none;
+}
+
+.cat-sprite.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Speech bubble for Meow / Purr / Groom / Destination */
+.cat-bubble {
+  position: absolute;
+  left: 62%;
+  top: -8%;
+  transform: translate(-50%, 10px) scale(0.84);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffaf0 0%, #f8e9ca 100%);
+  border: 2px solid rgba(139, 86, 40, 0.55);
+  box-shadow: 0 8px 18px rgba(45, 24, 10, 0.22);
+  color: var(--ink-brown);
+  font-family: var(--font-hand);
+  font-size: clamp(14px, 1.15vw, 17px);
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.34s var(--ease-bounce-soft);
+  z-index: 22;
+}
+
+.cat-bubble::after {
+  content: "";
+  position: absolute;
+  left: 34%;
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  background: #f8e9ca;
+  border-right: 2px solid rgba(139, 86, 40, 0.55);
+  border-bottom: 2px solid rgba(139, 86, 40, 0.55);
+  transform: rotate(45deg);
+}
+
+.cat-bubble.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+/* Reaction particles (notes, hearts, sparkles, crumbs) */
+.cat-particles {
+  position: absolute;
+  inset: -32px -28px 0 -28px;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 21;
+}
+
+.cat-fx {
+  position: absolute;
+  font-size: 20px;
+  font-weight: 800;
+  animation: fxFloat 1.3s var(--ease-storybook) forwards;
+  pointer-events: none;
+  text-shadow: 0 2px 6px rgba(48, 28, 12, 0.2);
+}
+
+.cat-fx-note { color: #5c9942; font-size: 22px; }
+.cat-fx-heart { color: #e86b82; font-size: 19px; }
+.cat-fx-sparkle { color: #f4c44e; font-size: 18px; }
+.cat-fx-crumb { color: #d89752; font-size: 15px; }
+
+/* Realistic arcing kibble crumbs popping around the cat's muzzle inside the bowl */
+.cat-fx-mouth-crumb {
+  z-index: 25;
+  border-radius: 42% 58% 52% 48%;
+  box-shadow: 0 1px 2px rgba(58, 30, 10, 0.38);
+  animation: crumbPop 0.62s cubic-bezier(0.22, 0.72, 0.36, 1) forwards;
+}
+
+.cat-fx-crumb-sparkle {
+  z-index: 25;
+  color: #ffe285;
+  font-size: 11px;
+  text-shadow: 0 0 6px rgba(255, 224, 128, 0.9);
+  animation: crumbPop 0.58s ease-out forwards;
+}
+
+@keyframes crumbPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(calc(var(--crumb-x) * 0.38), var(--crumb-peak), 0) scale(1.1);
+  }
+  65% {
+    opacity: 0.92;
+    transform: translate3d(calc(var(--crumb-x) * 0.78), calc(var(--crumb-drop) * 0.55), 0) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--crumb-x), var(--crumb-drop), 0) scale(0.45);
+  }
+}
+
+@keyframes fxFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.55);
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(calc(var(--drift-x) * 0.25), -14px, 0) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift-x), -64px, 0) scale(0.8);
+  }
+}
+
+/* --- Layer 4: Foreground framing ferns & pink wildflowers (corner clusters, zero seam!) --- */
+.foreground-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -16px;
+  height: 22vh;
+  pointer-events: none;
+  z-index: 24;
+  overflow: hidden;
+}
+
+.fg-bush {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: auto;
+  max-width: 44vw;
+  object-fit: contain;
+  object-position: bottom;
+  opacity: 0.9;
+  will-change: transform;
+  filter: drop-shadow(0 -6px 12px rgba(24, 42, 16, 0.16));
+}
+
+.fg-left {
+  left: -36px;
+}
+
+.fg-right {
+  right: -36px;
+  transform: scaleX(-1);
+}
+
+/* Lower subtle edge frame so foliage looks organically rooted on mobile/tall screens */
+.foreground-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16vh;
+  background: linear-gradient(180deg, transparent 0%, rgba(28, 48, 22, 0.18) 100%);
+  pointer-events: none;
+  z-index: 23;
+}
+
+/* --- Layer 5: Ambient floating golden pollen & drifting petals Canvas --- */
+.particles-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 26;
+}
+
+/* --- Gentle mobile adjustments --- */
+@media (max-width: 720px) {
+  .scroll-spacer {
+    height: 700vh;
+    min-height: 4400px;
+  }
+
+  .tree-graphic.variant-a {
+    height: 54vh;
+    max-height: 470px;
+  }
+
+  .tree-graphic.variant-b {
+    height: 50vh;
+    max-height: 440px;
+  }
+
+  .world-tree {
+    bottom: 19.5vh;
+  }
+
+  .destination-tree-wrap {
+    height: 50vh;
+    bottom: 19.5vh;
+    left: 58%;
+  }
+
+  .food-bowl-wrap {
+    width: 112px;
+    bottom: 12.6vh;
+  }
+
+  .cat-wrapper {
+    width: 176px;
+    bottom: 11.4vh;
+  }
+
+  .foreground-track {
+    height: 15vh;
+    bottom: -14px;
+  }
+
+  .fg-bush {
+    max-width: 58vw;
+    opacity: 0.72;
+  }
+
+  .plank-title {
+    font-size: 13px;
+  }
+
+  .plank-eyebrow {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sunbeams-layer,
+  .destination-sunbeam,
+  .bowl-aura,
+  .world-signpost.is-active .plank-a-hang,
+  .world-signpost.is-active .plank-b-hang {
+    animation: none;
+  }
+}

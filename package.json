@@ -1,0 +1,10 @@
+{
+  "name": "rudresh-gohiya-forest-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scroll-driven interactive forest storytelling portfolio for Rudresh Gohiya — UI/UX Designer & Self-Taught Artist",
+  "scripts": {
+    "dev": "npx serve -l 3000 .",
+    "start": "npx serve -l 3000 ."
+  }
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Rudresh Gohiya — UI/UX Designer &amp; Self-Taught Artist</title>
+    <meta
+      name="description"
+      content="An interactive scroll-driven forest storytelling portfolio for Rudresh Gohiya — UI/UX Designer and self-taught artist."
+    />
+    <meta name="theme-color" content="#7ca83b" />
+
+    <!-- Storybook typography matching warm hand-crafted wooden signage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Nunito:wght@600;700;800;900&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./src/styles/tokens.css?v=6" />
+    <link rel="stylesheet" href="./src/styles/main.css?v=6" />
+    <link rel="stylesheet" href="./src/styles/panels.css?v=6" />
+  </head>
+  <body>
+    <!-- Fixed interactive forest storytelling viewport -->
+    <main class="stage" aria-label="Interactive forest portfolio scene">
+      <!-- Distant misty canopy backdrop (slow parallax) -->
+      <div id="forestBackdrop" class="forest-backdrop" aria-hidden="true"></div>
+
+      <!-- Diagonal golden morning sunbeams -->
+      <div id="sunbeamsLayer" class="sunbeams-layer" aria-hidden="true"></div>
+
+      <!-- Sun-dappled dirt path synced 1:1 with world scroll -->
+      <div id="forestPath" class="forest-path" aria-hidden="true"></div>
+
+      <!-- Horizontal world track containing ancient signpost trees & destination food bowl -->
+      <div id="worldTrack" class="world-track"></div>
+
+      <!-- Interactive fluffy white anime cat character -->
+      <button
+        id="catWrapper"
+        class="cat-wrapper"
+        type="button"
+        aria-label="Interact with the forest cat — tap to cycle meowing, purring, and grooming"
+      >
+        <span id="catShadow" class="cat-shadow" aria-hidden="true"></span>
+        <span id="catBubble" class="cat-bubble" aria-live="polite"></span>
+        <span id="catParticles" class="cat-particles" aria-hidden="true"></span>
+        <span id="catActor" class="cat-actor">
+          <span id="catSprites" class="cat-sprites"></span>
+        </span>
+      </button>
+
+      <!-- Front ceramic rim overlay positioned directly above the cat's muzzle while eating -->
+      <img
+        id="foodBowlFront"
+        class="food-bowl-front-overlay"
+        src="./assets/backgrounds/food-bowl-front.webp"
+        alt=""
+        aria-hidden="true"
+        draggable="false"
+      />
+
+      <!-- Foreground lush ferns, mossy stones & pink wildflowers framing corners cleanly -->
+      <div class="foreground-fade" aria-hidden="true"></div>
+      <div id="foregroundTrack" class="foreground-track" aria-hidden="true">
+        <img class="fg-bush fg-left" src="./assets/backgrounds/foreground-cluster.webp" alt="" draggable="false" />
+        <img class="fg-bush fg-right" src="./assets/backgrounds/foreground-cluster.webp" alt="" draggable="false" />
+      </div>
+
+      <!-- Floating sunlit pollen motes & drifting petals -->
+      <canvas id="particlesCanvas" class="particles-canvas" aria-hidden="true"></canvas>
+    </main>
+
+    <!-- Top HUD: Rudresh's framed portrait badge + Mute/Sound toggle -->
+    <header class="hud-top">
+      <button id="identityChip" class="identity-chip" type="button" aria-label="Open About Me profile">
+        <img id="identityAvatar" class="identity-avatar" src="./assets/profile/rudresh-profile.jpg" alt="Rudresh Gohiya" />
+        <span class="identity-meta">
+          <span id="identityName" class="identity-name">Rudresh Gohiya</span>
+          <span id="identityRole" class="identity-role">25 · UI/UX Designer &amp; Self-Taught Artist</span>
+        </span>
+      </button>
+
+      <div class="hud-actions">
+        <button id="audioToggle" class="audio-toggle" type="button" aria-pressed="false" aria-label="Toggle forest background music">
+          <span id="audioIcon" class="audio-icon" aria-hidden="true">🔇</span>
+          <span id="audioLabel">Sound On</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Welcome card at trail start (smoothly fades as scrolling begins) -->
+    <section id="heroIntro" class="hero-intro" aria-label="Welcome introduction">
+      <span class="hero-eyebrow">Interactive Storybook Portfolio</span>
+      <h1 class="hero-title">Walk the Forest Trail</h1>
+      <p class="hero-desc">
+        Follow the cat past wooden signposts to explore <strong>Rudresh Gohiya&rsquo;s</strong> UI/UX design stories, journey, and art.
+      </p>
+      <div class="hero-hint-row">
+        <span>Scroll to stroll &middot; Tap the cat</span>
+        <button id="heroStartBtn" class="hero-cta-pill" type="button">Begin &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Contextual active signpost prompt -->
+    <div id="activePrompt" class="active-prompt" role="region" aria-live="polite" aria-label="Current signpost"></div>
+
+    <!-- Bottom navigation along trail signposts -->
+    <nav class="hud-bottom" aria-label="Forest trail navigation">
+      <div id="trailNav" class="trail-nav"></div>
+      <div class="trail-progress-track" aria-hidden="true">
+        <div id="trailProgressFill" class="trail-progress-fill"></div>
+      </div>
+    </nav>
+
+    <!-- Storybook Parchment Section Modal -->
+    <div id="modalOverlay" class="modal-overlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Portfolio section details">
+      <div id="modalCard" class="modal-card">
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close section">&times;</button>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <!-- Invisible vertical scroll spacer driving the horizontal stroll -->
+    <div class="scroll-spacer" aria-hidden="true"></div>
+
+    <script type="module" src="./src/main.js?v=6"></script>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+.DS_Store
+.vercel
+node_modules
+__pycache__
+*.zip
+deploy_to_vercel.py

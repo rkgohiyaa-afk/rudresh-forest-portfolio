@@ -1,0 +1,71 @@
+/* =====================================================================
+   Design Tokens — Extracted directly from the reference forest painting
+   ===================================================================== */
+
+:root {
+  /* Atmospheric misty forest depth */
+  --mist-sky: #edf5d8;
+  --mist-light: #c8e0c9;
+  --mist-teal: #a6cbbd;
+  --mist-deep: #8db9b8;
+  --sun-glow: #fff2c2;
+  --sun-gold: #f5cd70;
+
+  /* Lush foliage & moss greens */
+  --leaf-sunlit: #a8c74a;
+  --leaf-bright: #7ca83b;
+  --leaf-mid: #4a7d2c;
+  --leaf-deep: #2d5824;
+  --leaf-shadow: #1e3d1a;
+  --moss-bright: #a3b838;
+  --moss-mid: #7fa339;
+
+  /* Ancient bark & hand-hewn wooden notice boards */
+  --bark-highlight: #b6783e;
+  --bark-mid: #8d5528;
+  --bark-deep: #5c351b;
+  --bark-shadow: #3b2010;
+  --plank-light: #f0b975;
+  --plank-mid: #e09d55;
+  --plank-warm: #c97e38;
+  --plank-edge: #935321;
+
+  /* Sun-dappled dirt path & pebbles */
+  --path-sun: #e8bc80;
+  --path-mid: #d89752;
+  --path-warm: #c07838;
+  --stone-light: #9c8568;
+  --stone-dark: #7a634b;
+
+  /* Wildflowers & cat accents */
+  --petal-light: #f8b6bc;
+  --petal-mid: #f4949c;
+  --petal-deep: #e87082;
+  --cat-emerald: #57a169;
+  --cat-cream: #fff9f2;
+  --ink-brown: #432818;
+  --ink-soft: #644028;
+
+  /* Storybook parchment panels */
+  --parchment-light: #fbf2de;
+  --parchment-mid: #f3e2be;
+  --parchment-deep: #e4c995;
+  --parchment-border: #8b5628;
+
+  /* Shadows & glows */
+  --shadow-wood: 0 18px 46px rgba(42, 23, 10, 0.34), 0 4px 12px rgba(42, 23, 10, 0.2);
+  --shadow-soft: 0 8px 24px rgba(34, 48, 24, 0.22);
+  --glow-sun: 0 0 28px rgba(245, 205, 112, 0.65);
+
+  /* Typography */
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-body: "Nunito", "Avenir Next", system-ui, -apple-system, sans-serif;
+  --font-hand: "Patrick Hand", "Bradley Hand", cursive;
+
+  /* Spacing & motion */
+  --ease-storybook: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce-soft: cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  /* World layout anchors (kept synchronized with JS constants) */
+  --path-ground-y: 83%;
+}
