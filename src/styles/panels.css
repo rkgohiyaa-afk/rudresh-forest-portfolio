@@ -562,7 +562,7 @@
 /* Case Studies Cards */
 .case-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -580,6 +580,84 @@
 
 .case-card:hover {
   transform: translateY(-4px);
+}
+
+.case-card.is-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(250px, 340px) 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.case-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.case-cover-link {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid rgba(47, 87, 66, 0.25);
+  box-shadow: 0 6px 16px rgba(32, 52, 40, 0.14);
+}
+
+.case-cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1400 / 760;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.case-cover-link:hover .case-cover {
+  transform: scale(1.03);
+}
+
+.case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.case-link.case-link-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #2f5742;
+  color: #fffaf0;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.case-link.case-link-primary:hover {
+  background: #234232;
+  color: #fffaf0;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.case-download {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(47, 87, 66, 0.45);
+  background: rgba(47, 87, 66, 0.08);
+  color: #244634;
+  font-size: 12.5px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.case-download:hover {
+  background: rgba(47, 87, 66, 0.16);
+  transform: translateY(-1px);
 }
 
 .case-top {
@@ -941,5 +1019,14 @@
 
   .highlight-strip {
     grid-template-columns: 1fr;
+  }
+
+  .case-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-card.is-featured {
+    grid-template-columns: 1fr;
+    gap: 14px;
   }
 }

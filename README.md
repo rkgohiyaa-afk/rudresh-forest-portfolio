@@ -32,6 +32,7 @@ rudresh-forest-portfolio/
   package.json        Optional local server script
   assets/
     backgrounds/      Forest backdrop, path, trees, foliage, and food bowl images
+    case-studies/     Case study PDF files and preview images
     cat/              Cat walk, idle, groom, meow, purr, and eat images
     profile/          Profile photo
     audio/            Background music loop

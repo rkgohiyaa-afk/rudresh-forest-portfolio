@@ -430,25 +430,43 @@ export class SignpostManager {
         </div>
         <div class="case-grid">
           ${sec.projects
-            .map(
-              (p) => `
-            <article class="case-card" style="--card-accent: ${p.accent}">
-              <div class="case-top">
-                <span class="case-tag">${p.tag}</span>
-                <span class="case-year">${p.year}</span>
+            .map((p) => {
+              const hasPdf = Boolean(p.pdf);
+              const isExternal = p.link.startsWith("http");
+              const coverHtml = p.cover
+                ? `
+              <a class="case-cover-link" href="${p.pdf || p.link}" target="_blank" rel="noreferrer" aria-label="Open ${p.title} PDF case study">
+                <img class="case-cover" src="${p.cover}" alt="${p.title} case study preview" loading="lazy" />
+              </a>`
+                : "";
+              const actionsHtml = hasPdf
+                ? `
+              <div class="case-actions">
+                <a class="case-link case-link-primary" href="${p.pdf}" target="_blank" rel="noreferrer">View PDF &rarr;</a>
+                <a class="case-download" href="${p.pdf}" download="${p.downloadName || "case-study.pdf"}">Download PDF</a>
+              </div>`
+                : `
+              <a class="case-link" href="${isExternal ? p.link : "#"}" ${
+                isExternal ? 'target="_blank" rel="noreferrer"' : ""
+              }>View Case Study &rarr;</a>`;
+              return `
+            <article class="case-card${hasPdf ? " is-featured" : ""}" style="--card-accent: ${p.accent}">
+              ${coverHtml}
+              <div class="case-body">
+                <div class="case-top">
+                  <span class="case-tag">${p.tag}</span>
+                  <span class="case-year">${p.year}</span>
+                </div>
+                <h3 class="case-title">${p.title}</h3>
+                <p class="case-summary">${p.summary}</p>
+                <div class="case-meta">
+                  <span><strong>Role:</strong> ${p.role}</span>
+                  <span><strong>Details:</strong> ${p.metrics}</span>
+                </div>
+                ${actionsHtml}
               </div>
-              <h3 class="case-title">${p.title}</h3>
-              <p class="case-summary">${p.summary}</p>
-              <div class="case-meta">
-                <span><strong>Role:</strong> ${p.role}</span>
-                <span><strong>Impact:</strong> ${p.metrics}</span>
-              </div>
-              <a class="case-link" href="${p.link.startsWith("http") ? p.link : "#"}" ${
-                p.link.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""
-              }>View Case Study &rarr;</a>
-            </article>
-          `
-            )
+            </article>`;
+            })
             .join("")}
         </div>
       `;

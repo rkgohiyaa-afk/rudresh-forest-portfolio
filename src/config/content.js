@@ -77,14 +77,18 @@ export const SIGNPOSTS = [
       lead: "[EDIT ME: A curated shelf of UI/UX problems I mapped, prototyped, tested, and shipped.]",
       projects: [
         {
-          tag: "[EDIT ME: Mobile App · UX/UI]",
-          title: "[EDIT ME: Case Study Title 01]",
-          year: "[EDIT ME: 2026]",
-          summary: "[EDIT ME: 1–2 sentences describing the user problem, your design approach, and the measurable outcome.]",
-          role: "[EDIT ME: Lead Product Designer]",
-          metrics: "[EDIT ME: +XX% task completion]",
-          link: "[EDIT ME: https://your-case-study-link-1.com]",
-          accent: "#e09d55",
+          tag: "Mobile App · Health & Productivity",
+          title: "Habitverse",
+          year: "2026",
+          summary:
+            "A calm, friendly, gamified habit-tracking ecosystem for iOS & Android combining daily habits, friend streaks, community challenges, mood & energy tracking, personal journaling, and cloud sync.",
+          role: "UI/UX Designer",
+          metrics: "iOS & Android · 28-Section Vector PDF",
+          cover: "./assets/case-studies/habitverse-cover.webp",
+          pdf: "./assets/case-studies/habitverse-case-study.pdf",
+          downloadName: "Habitverse-UX-Case-Study.pdf",
+          link: "./assets/case-studies/habitverse-case-study.pdf",
+          accent: "#2f5742",
         },
         {
           tag: "[EDIT ME: Web Platform · Design System]",
