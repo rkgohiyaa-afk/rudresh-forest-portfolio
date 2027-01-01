@@ -432,6 +432,7 @@ export class SignpostManager {
           ${sec.projects
             .map((p) => {
               const hasPdf = Boolean(p.pdf);
+              const hasPrototype = Boolean(p.prototype && p.prototype.startsWith("http"));
               const isExternal = p.link.startsWith("http");
               const coverHtml = p.cover
                 ? `
@@ -439,13 +440,18 @@ export class SignpostManager {
                 <img class="case-cover" src="${p.cover}" alt="${p.title} case study preview" loading="lazy" />
               </a>`
                 : "";
-              const actionsHtml = hasPdf
-                ? `
+              const prototypeHtml = hasPrototype
+                ? `<a class="case-prototype" href="${p.prototype}" target="_blank" rel="noreferrer">View Prototype &nearr;</a>`
+                : "";
+              const actionsHtml =
+                hasPdf || hasPrototype
+                  ? `
               <div class="case-actions">
-                <a class="case-link case-link-primary" href="${p.pdf}" target="_blank" rel="noreferrer">View PDF &rarr;</a>
-                <a class="case-download" href="${p.pdf}" download="${p.downloadName || "case-study.pdf"}">Download PDF</a>
+                ${hasPdf ? `<a class="case-link case-link-primary" href="${p.pdf}" target="_blank" rel="noreferrer">View PDF &rarr;</a>` : ""}
+                ${hasPdf ? `<a class="case-download" href="${p.pdf}" download="${p.downloadName || "case-study.pdf"}">Download PDF</a>` : ""}
+                ${prototypeHtml}
               </div>`
-                : `
+                  : `
               <a class="case-link" href="${isExternal ? p.link : "#"}" ${
                 isExternal ? 'target="_blank" rel="noreferrer"' : ""
               }>View Case Study &rarr;</a>`;
