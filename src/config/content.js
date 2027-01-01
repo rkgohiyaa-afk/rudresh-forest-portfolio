@@ -87,7 +87,7 @@ export const SIGNPOSTS = [
           cover: "./assets/case-studies/habitverse-cover.webp",
           pdf: "./assets/case-studies/habitverse-case-study.pdf",
           downloadName: "Habitverse-UX-Case-Study.pdf",
-          prototype: "https://www.figma.com/design/ig4Tm2m5W6nZPDnOzfbH4d/case-study-anti-gravity?node-id=350-609&t=E7w5WuEZSSIM14DF-1",
+          prototype: "https://www.figma.com/proto/ig4Tm2m5W6nZPDnOzfbH4d/case-study-anti-gravity?p=f&viewport=176%2C-26%2C0.08&t=GmLi0AqBU7J8p9WO-1&scaling=min-zoom&content-scaling=fixed&node-id=6-51&page-id=0%3A1",
           link: "./assets/case-studies/habitverse-case-study.pdf",
           accent: "#2f5742",
         },

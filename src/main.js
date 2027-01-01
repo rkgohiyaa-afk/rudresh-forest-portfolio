@@ -3,12 +3,12 @@
  * Connects ScrollEngine, SceneRenderer, CatController, SignpostManager, and AudioController.
  */
 
-import { PROFILE, SIGNPOSTS, DESTINATION, UI_COPY } from "./config/content.js?v=9";
-import { ScrollEngine } from "./core/scrollEngine.js?v=9";
-import { AudioController } from "./core/audioController.js?v=9";
-import { SceneRenderer } from "./core/sceneRenderer.js?v=9";
-import { CatController } from "./core/catController.js?v=9";
-import { SignpostManager } from "./core/signpostManager.js?v=9";
+import { PROFILE, SIGNPOSTS, DESTINATION, UI_COPY } from "./config/content.js?v=10";
+import { ScrollEngine } from "./core/scrollEngine.js?v=10";
+import { AudioController } from "./core/audioController.js?v=10";
+import { SceneRenderer } from "./core/sceneRenderer.js?v=10";
+import { CatController } from "./core/catController.js?v=10";
+import { SignpostManager } from "./core/signpostManager.js?v=10";
 
 function bootstrap() {
   const els = {
